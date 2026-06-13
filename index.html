@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Swift Delivery — Thank You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --midnight: #0d1117;
+      --deep:     #111820;
+      --card:     #161e27;
+      --border:   #1f2d3d;
+      --accent:   #f5a623;
+      --gold:     #ffd166;
+      --cream:    #fdf6e3;
+      --muted:    #8899aa;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--midnight);
+      font-family: 'Sora', sans-serif;
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── STARS CANVAS ── */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── WRAPPER ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,166,35,0.12);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 40px;
+    }
+    .badge .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ── HERO ── */
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(36px, 8vw, 58px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .hero-title .highlight {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 48px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 40px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider span {
+      font-size: 18px;
+    }
+
+    /* ── LETTER CARD ── */
+    .letter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .letter-greeting {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #c8d8e8;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .letter-body p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .letter-body p em {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .letter-sign {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .letter-sign p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .letter-sign .name {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .letter-sign .role {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* ── PROMISE PILLS ── */
+    .promises {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 36px 0 0;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #c8d8e8;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--white); }
+    .pill .icon { font-size: 16px; }
+
+    /* ── WISH BANNER ── */
+    .wish-banner {
+      margin-top: 40px;
+      background: linear-gradient(135deg, rgba(245,166,35,0.15), rgba(255,209,102,0.08));
+      border: 1px solid rgba(245,166,35,0.25);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+    }
+
+    .wish-banner .emoji-row {
+      font-size: 28px;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+    }
+
+    .wish-banner h3 {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .wish-banner p {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    .footer .logo-text {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page > * {
+      animation: fadeUp 0.7s ease both;
+    }
+    .page > *:nth-child(1) { animation-delay: 0.1s; }
+    .page > *:nth-child(2) { animation-delay: 0.25s; }
+    .page > *:nth-child(3) { animation-delay: 0.35s; }
+    .page > *:nth-child(4) { animation-delay: 0.45s; }
+    .page > *:nth-child(5) { animation-delay: 0.55s; }
+    .page > *:nth-child(6) { animation-delay: 0.65s; }
+    .page > *:nth-child(7) { animation-delay: 0.75s; }
+
+    @media (max-width: 520px) {
+      .letter-card { padding: 30px 22px; }
+      .wish-banner { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="page">
+
+  <!-- Badge -->
+  <div class="badge">
+    <span class="dot"></span>
+    Campus Swift Delivery Services
+  </div>
+
+  <!-- Hero -->
+  <p class="hero-eyebrow">End of Semester · 2025</p>
+  <h1 class="hero-title">
+    To every soul who<br>
+    <span class="highlight">trusted the ride.</span>
+  </h1>
+  <p class="hero-sub">A heartfelt note from the founder — for you.</p>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- Letter -->
+  <div class="letter-card">
+    <p class="letter-greeting">Dear Valued Customer,</p>
+
+    <div class="letter-body">
+      <p>
+        This semester has been nothing short of <strong>remarkable</strong> — and that is entirely because of you. Every order placed, every referral shared, and every moment of patience you extended meant the world to me and to what Campus Swift stands for.
+      </p>
+      <p>
+        You chose to trust a service that was still finding its feet, and that choice gave me the courage to show up every single day. For those I had to convince — <em>thank you for giving me the chance.</em> I know I didn't always make it easy, and I am genuinely sorry for any inconvenience along the way. You deserved better, and that drives me.
+      </p>
+      <p>
+        To those who referred friends, who left kind words, who believed before I had earned it — you are the real founders of this story. Every delivery I made carried a piece of your faith in it.
+      </p>
+      <p>
+        As this semester draws to a close, I want you to rest, recharge, and enjoy every moment of your break. <em>May your pockets stay full, your hearts stay light</em>, and may the holidays bring you everything you deserve.
+      </p>
+      <p>
+        Come next semester, I am returning with something better — <strong>faster, smoother, and more reliable</strong> than ever before. Your experience is my priority, and I cannot wait to serve you again.
+      </p>
+    </div>
+
+    <!-- Promise pills -->
+    <div class="promises">
+      <div class="pill"><span class="icon">⚡</span> Faster Deliveries</div>
+      <div class="pill"><span class="icon">📍</span> Real-Time Tracking</div>
+      <div class="pill"><span class="icon">🤝</span> Better Communication</div>
+      <div class="pill"><span class="icon">🛡️</span> Reliable Every Time</div>
+    </div>
+
+    <!-- Sign-off -->
+    <div class="letter-sign">
+      <p>With gratitude & excitement,</p>
+      <p class="name">Campus Swift Delivery</p>
+      <p class="role">Founder &amp; Delivery Lead</p>
+    </div>
+  </div>
+
+  <!-- Wish banner -->
+  <div class="wish-banner">
+    <div class="emoji-row">🎉 🌟 🎁</div>
+    <h3>Happy Holidays, Champions.</h3>
+    <p>Rest well, celebrate big, and never go broke.<br>We'll be right here when the new semester begins.</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="logo-text">Campus Swift · Delivery Services</p>
+    <p>Fast. Reliable. Made for campus life.</p>
+  </div>
+
+</div>
+
+<!-- Starfield script -->
+<script>
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+
+  let W, H, stars = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function initStars() {
+    stars = Array.from({ length: 160 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.2,
+      a: Math.random(),
+      speed: Math.random() * 0.004 + 0.001,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      const alpha = 0.3 + 0.5 * Math.sin(t * s.speed * 1000 + s.phase);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,220,130,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  initStars();
+  requestAnimationFrame(draw);
+  window.addEventListener('resize', () => { resize(); initStars(); });
+</script>
+
+</body>
+</html>
